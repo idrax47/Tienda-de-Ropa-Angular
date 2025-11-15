@@ -1,0 +1,58 @@
+<section class="account" *ngIf="user() as u; else notLogged">
+  <header class="account-header">
+    <h1>Mi cuenta</h1>
+    <p>{{ u.email }}</p>
+  </header>
+
+  <section class="account-section">
+    <h2>Pedidos</h2>
+
+    @if (info()) {
+      <div class="account-info">{{ info() }}</div>
+    }
+
+    @if (loading()) {
+      <p>Cargando pedidos...</p>
+    } @else if (!hasOrders()) {
+      <p>Todavía no tienes pedidos completados.</p>
+      <a routerLink="/products" class="btn-primary">Empezar a comprar</a>
+    } @else {
+      <ul class="orders">
+        @for (order of sortedOrders(); track order.id) {
+          <li class="order">
+            <div class="order-main">
+              <div>
+                <p class="order-id">Pedido {{ order.id }}</p>
+                <p class="order-date">{{ order.createdAt | date:'short' }}</p>
+              </div>
+              <div class="order-meta">
+                <span class="order-status paid">
+                  Pagado
+                </span>
+                <div class="order-amount">{{ order.amount | currency:'EUR' }}</div>
+              </div>
+            </div>
+            <div class="order-shipping">
+              Estado del envío: {{ shippingStatusLabel(order.shippingStatus) }}
+            </div>
+            <ul class="order-items">
+              @for (item of order.items; track item.productId) {
+                <li>
+                  {{ item.quantity }} × {{ item.name }} ({{ item.price | currency:'EUR' }})
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</section>
+
+<ng-template #notLogged>
+  <section class="account">
+    <h1>No has iniciado sesión</h1>
+    <p>Accede para ver tus datos y tus pedidos.</p>
+    <a routerLink="/login" class="btn-primary">Iniciar sesión</a>
+  </section>
+</ng-template>

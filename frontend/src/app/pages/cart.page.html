@@ -1,0 +1,59 @@
+<section class="cart">
+  <header class="cart-header">
+    <h1>Tu carrito</h1>
+    <p>Revisa los productos añadidos antes de finalizar tu compra.</p>
+  </header>
+
+  <ng-container *ngIf="items().length > 0; else empty">
+    <div *ngIf="message" class="cart-message">{{ message }}</div>
+    <ul class="cart-list">
+      @for (item of items(); track item.product.id) {
+        <li class="cart-item">
+          <div class="thumb">
+            <img [src]="item.product.image" [alt]="item.product.name" />
+          </div>
+          <div class="info">
+            <h2>{{ item.product.name }}</h2>
+            <p class="category">{{ item.product.category }}</p>
+            <p class="unit-price">
+              Precio unidad: {{ item.product.price | currency:'EUR' }}
+            </p>
+          </div>
+          <div class="quantity">
+            <button type="button" (click)="decrease(item)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="increase(item)">+</button>
+          </div>
+          <div class="line-total">
+            {{ (item.product.price * item.quantity) | currency:'EUR' }}
+          </div>
+          <button type="button" class="remove" (click)="remove(item)">
+            Quitar
+          </button>
+        </li>
+      }
+    </ul>
+
+    <footer class="cart-footer">
+      <div class="summary">
+        <span>Total:</span>
+        <strong>{{ totalPrice() | currency:'EUR' }}</strong>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-secondary" (click)="clear()">
+          Vaciar carrito
+        </button>
+        <button type="button" class="btn-primary" (click)="checkout()">
+          Finalizar compra
+        </button>
+      </div>
+    </footer>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="cart-empty">
+      <p>No hay productos en el carrito.</p>
+      <a routerLink="/products" class="btn-primary">Ir a comprar</a>
+    </div>
+  </ng-template>
+</section>

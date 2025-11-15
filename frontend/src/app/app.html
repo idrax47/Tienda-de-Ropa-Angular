@@ -1,0 +1,65 @@
+<div class="app-shell">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-mark">CS</span>
+      <div class="brand-text">
+        <span class="brand-title">{{ title() }}</span>
+        <span class="brand-subtitle">Tu tienda de ropa online</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Inicio
+      </a>
+      <a routerLink="/products" routerLinkActive="active">
+        Productos
+      </a>
+
+      <div class="nav-right">
+        <ng-container *ngIf="auth.user() as u; else guestLinks">
+          <a routerLink="/account" routerLinkActive="active" class="user-link">
+            {{ u.email }}
+          </a>
+          <button type="button" class="nav-logout" (click)="logout()">
+            Salir
+          </button>
+        </ng-container>
+
+        <ng-template #guestLinks>
+          <a routerLink="/login" routerLinkActive="active">
+            Entrar
+          </a>
+        </ng-template>
+
+        <div class="cart-wrapper">
+          <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+            Carrito
+            <span class="cart-badge" *ngIf="cart.totalQuantity() > 0">
+              {{ cart.totalQuantity() }}
+            </span>
+          </a>
+
+          <div class="cart-toast" *ngIf="showCartToast() && cart.lastAdded() as p">
+            <div class="cart-toast-content">
+              <span class="cart-toast-title">Añadido al carrito</span>
+              <span class="cart-toast-body">{{ p.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <span>© 2025 Clothes Store. Todos los derechos reservados.</span>
+  </footer>
+</div>

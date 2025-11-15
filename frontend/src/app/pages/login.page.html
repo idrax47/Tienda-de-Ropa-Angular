@@ -1,0 +1,78 @@
+<section class="auth">
+  <header class="auth-header">
+    <h1>@if (mode === 'login') { Inicia sesión } @else { Crea tu cuenta }</h1>
+    <p>
+      Accede para guardar tus pedidos y asociarlos a tu cuenta.
+    </p>
+  </header>
+
+  <form class="auth-form" (ngSubmit)="submit()" #f="ngForm">
+    <label>
+      <span>Email</span>
+      <input
+        type="email"
+        name="email"
+        required
+        [(ngModel)]="email"
+      />
+    </label>
+
+    <label>
+      <span>Contraseña</span>
+      <input
+        type="password"
+        name="password"
+        required
+        minlength="6"
+        [(ngModel)]="password"
+      />
+    </label>
+
+    @if (error) {
+      <div class="auth-error">
+        @if (errorTitle) {
+          <h2>{{ errorTitle }}</h2>
+        }
+        <p>{{ error }}</p>
+      </div>
+    }
+
+    @if (info) {
+      <div class="auth-info">
+        @if (infoTitle) {
+          <h2>{{ infoTitle }}</h2>
+        }
+        <p>{{ info }}</p>
+      </div>
+    }
+
+    <button type="submit" class="btn-primary" [disabled]="loading || f.invalid">
+      @if (loading) { Procesando... } @else {
+        @if (mode === 'login') { Entrar } @else { Registrarse }
+      }
+    </button>
+
+    <button type="button" class="btn-ghost" (click)="loginWithGoogle()" [disabled]="loading">
+      Entrar con Google
+    </button>
+  </form>
+
+  <div class="auth-actions">
+    <button type="button" class="link-button" (click)="resetPassword()" [disabled]="loading">
+      He olvidado mi contraseña
+    </button>
+    <button type="button" class="link-button" (click)="resendVerification()" [disabled]="loading">
+      Reenviar correo de verificación
+    </button>
+  </div>
+
+  <footer class="auth-footer">
+    @if (mode === 'login') {
+      <span>¿No tienes cuenta?</span>
+      <button type="button" (click)="toggleMode()">Crear cuenta</button>
+    } @else {
+      <span>¿Ya tienes cuenta?</span>
+      <button type="button" (click)="toggleMode()">Iniciar sesión</button>
+    }
+  </footer>
+</section>

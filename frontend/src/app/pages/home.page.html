@@ -1,0 +1,43 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>Renueva tu armario, sin salir de casa</h1>
+    <p>
+      Descubre nuestra colección de ropa urbana y casual, con prendas cómodas y versátiles
+      para el día a día.
+    </p>
+
+    <div class="hero-actions">
+      <a routerLink="/products" class="btn btn-primary">Ver colección</a>
+      <a routerLink="/cart" class="btn btn-ghost">Ir al carrito</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <h2>Destacados de hoy</h2>
+    <div class="product-grid">
+      @for (product of featuredProducts; track product.id) {
+        <article class="product-card">
+          <div class="image-wrapper">
+            <img [src]="product.image" [alt]="product.name" />
+          </div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="category">{{ product.category }}</p>
+          <p class="price">{{ product.price | currency:'EUR' }}</p>
+        </div>
+        <div class="product-actions">
+          <button type="button" (click)="addToCart(product)">
+            Añadir
+          </button>
+          <a
+            class="product-link"
+            [routerLink]="['/products', product.id]"
+          >
+            Ver detalle
+          </a>
+        </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

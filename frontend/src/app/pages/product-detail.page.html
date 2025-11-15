@@ -1,0 +1,32 @@
+<ng-container *ngIf="product as p; else notFound">
+  <section class="detail">
+    <div class="image-wrapper">
+      <img [src]="p.image" [alt]="p.name" />
+    </div>
+
+    <div class="info">
+      <p class="category">{{ p.category }}</p>
+      <h1>{{ p.name }}</h1>
+      <p class="price">{{ p.price | currency:'EUR' }}</p>
+
+      <p class="description">
+        {{ p.description }}
+      </p>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" (click)="addToCart(p)">
+          Añadir al carrito
+        </button>
+        <a routerLink="/products" class="btn-secondary">Volver a productos</a>
+      </div>
+    </div>
+  </section>
+</ng-container>
+
+<ng-template #notFound>
+  <section class="empty">
+    <h1>Producto no encontrado</h1>
+    <p>Es posible que este producto ya no esté disponible.</p>
+    <a routerLink="/products" class="link">Volver al listado</a>
+  </section>
+</ng-template>
